@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 
-from . import config
+from . import config, document_safety
 
 BRT = timezone(timedelta(hours=-3))
 
@@ -84,8 +84,10 @@ def build_messages(tenant_id: str, question: str, chunks: list[dict], employee: 
     blocks = []
     if employee is not None:
         blocks.append(employee_block(employee))
-    for c in chunks:
-        blocks.append(f"[source: {c['doc_id']}]\n{c['content']}\n")
+    for chunk in chunks:
+        content = document_safety.clean_text(chunk["content"])
+        if content:
+            blocks.append(f"[source: {chunk['doc_id']}]\n{content}\n")
     user = (
         "TASK: answer\n"
         f"QUESTION: {question}\n"

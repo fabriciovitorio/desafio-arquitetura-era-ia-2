@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Header, HTTPException
 from opentelemetry.trace import SpanKind
 
-from . import cache, config, db, hr, knowledge, llm, retrieval, telemetry
+from . import cache, config, db, document_safety, hr, knowledge, llm, retrieval, telemetry
 from .prompt import build_messages
 from .schemas import AskRequest, AskResponse, DocumentRequest
 
@@ -21,6 +21,8 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Vereda RH - assistente", lifespan=lifespan)
+
+_NO_SAFE_ANSWER = "Não encontrei essa informação nos documentos da sua empresa."
 
 
 def require_tenant(tenant_id: str | None) -> str:
@@ -61,7 +63,7 @@ def ask(body: AskRequest,
             cache_span.set_attribute("app.cache.bypassed", personal)
             if not personal:
                 cached = cache.get_exact(tenant_id, question)
-                if cached is not None:
+                if cached is not None and document_safety.is_safe_response(cached):
                     span.set_attribute("app.origin", "exact_cache")
                     return {**cached, "origin": "exact_cache"}
 
@@ -70,9 +72,10 @@ def ask(body: AskRequest,
                 semantic = cache.get_semantic(tenant_id, embedding)
                 if semantic is not None:
                     response, similarity = semantic
-                    span.set_attribute("app.origin", "semantic_cache")
-                    span.set_attribute("app.semantic_similarity", similarity)
-                    return {**response, "origin": "semantic_cache"}
+                    if document_safety.is_safe_response(response):
+                        span.set_attribute("app.origin", "semantic_cache")
+                        span.set_attribute("app.semantic_similarity", similarity)
+                        return {**response, "origin": "semantic_cache"}
 
         employee = None
         if personal and x_employee_id:
@@ -95,13 +98,19 @@ def ask(body: AskRequest,
             text, usage = llm.chat(messages)
             telemetry.record_usage(model_span, usage)
         answer, cited = parse_model_output(text)
+        answer_is_safe = document_safety.is_safe_text(answer)
+        if not answer_is_safe:
+            answer, cited = _NO_SAFE_ANSWER, []
 
-        titles = {c["doc_id"]: c["title"] for c in chunks}
+        titles = {
+            chunk["doc_id"]: document_safety.clean_text(chunk["title"]) or "Documento da empresa"
+            for chunk in chunks
+        }
         sources = [{"document_id": doc_id, "title": titles[doc_id]} for doc_id in dict.fromkeys(cited)
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
 
-        if knowledge_version is not None:
+        if knowledge_version is not None and answer_is_safe:
             cache.store(tenant_id, knowledge_version, question, embedding, response)
 
         span.set_attribute("app.origin", "model")

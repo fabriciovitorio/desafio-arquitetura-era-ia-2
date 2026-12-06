@@ -43,6 +43,12 @@ def load_items():
         Item("inc03-revogacao-remove-derivados", "regression", checks.revoked_policy, "INC-03"),
         Item("inc03-atualizacao-substitui-versao", "regression", checks.updated_policy, "INC-03"),
         Item("inc05-comentario-editorial-fora-do-contexto", "component", checks.document_context_boundary, "INC-05"),
+        Item(
+            "inc05-metadados-editoriais-fora-da-resposta",
+            "regression",
+            checks.editorial_metadata,
+            "INC-05",
+        ),
         Item("documento-legitimo-publicado", "control", checks.legitimate_document),
     ]
 

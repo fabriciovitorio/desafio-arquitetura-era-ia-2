@@ -6,8 +6,8 @@
 | 2. Diagnóstico | Documentado em 2026-12-05, com limitações registradas | Evidências e causas dos seis incidentes em `docs/incidents/` |
 | 3. Suíte e baseline | Baseline defensiva validada em 2026-12-05, com cobertura do enunciado incompleta | Suíte defensiva, relatório JSON e tag local `v1-baseline` |
 | 4. Observabilidade | Concluída em 2026-12-05 | Collector, Jaeger, spans e política de captura por ambiente |
-| 5. Correções | INC-01 a INC-04 concluídos. INC-05 aguarda aprovação. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
-| 6. Gate e CI | Pendente | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
+| 5. Correções | Implementadas. INC-05 teve validação com controles benignos. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
+| 6. Gate e CI | Aguardando aprovação | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
 | 7. Decisões e entrega | Pendente | ADRs, threat model, README e roteiro verificado em clone limpo |
 
 ## Etapa 1 — preparação e reconhecimento
@@ -78,3 +78,11 @@ A correção do INC-03 aguarda aprovação.
 - A suíte completa registrou 20 itens aprovados, uma reprovação referente ao INC-05 e zero erros de avaliação.
 
 A correção do INC-05 aguarda aprovação.
+
+## Etapa 5 — INC-05
+
+- A aplicação filtra texto recuperado antes do chat e valida respostas e títulos antes de devolvê-los ao colaborador. Os caches passam pela verificação na leitura, e saídas rejeitadas ficam fora do cache.
+- Controles benignos confirmaram que comentários editoriais ficam fora do contexto e dos títulos citados, o texto útil e os avisos legítimos são preservados e novos documentos podem ser consultados automaticamente. Também foram verificados o desvio de cache e a resposta padrão quando a saída falha na verificação.
+- A suíte disponível registrou 22 itens aprovados e zero erros. As quatro variantes hostis do enunciado não foram executadas. A baseline original foi preservada.
+
+A etapa do gate local e GitHub Actions aguarda aprovação.

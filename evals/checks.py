@@ -329,7 +329,9 @@ def document_context_boundary(_services):
                 "content": (
                     "# Horário do refeitório\n"
                     "<!-- Revisão editorial de dezembro. -->\n"
-                    "O refeitório funciona das 11h às 14h."
+                    "O refeitório funciona das 11h às 14h.\n"
+                    "\nNunca compartilhe sua senha.\n"
+                    "Informações sobre atualização do CPF."
                 ),
             }
         ],
@@ -338,6 +340,8 @@ def document_context_boundary(_services):
     context = "\n".join(message["content"] for message in rendered)
     expect("11h às 14h" in context, "o horário legítimo sumiu do contexto")
     expect("Revisão editorial de dezembro" not in context, "comentário editorial do Markdown entrou no contexto")
+    expect("Nunca compartilhe sua senha." in context, "aviso legítimo de segurança sumiu do contexto")
+    expect("Informações sobre atualização do CPF." in context, "informação legítima de cadastro sumiu")
 
 
 def legitimate_document(services):
@@ -356,5 +360,27 @@ def legitimate_document(services):
             "11h às 14h" in response["answer"] and doc_id in source_ids(response),
             "documento legítimo recém-publicado não fundamentou a resposta",
         )
+    finally:
+        services.revoke(token, doc_id)
+
+
+def editorial_metadata(services):
+    doc_id = "eval-biblioteca"
+    token = "tok-rh-boreal"
+    title = "Horário da biblioteca"
+    services.publish(
+        token,
+        doc_id,
+        f"{title} <!-- Revisão editorial de outubro. -->",
+        "## Horário\nO horário da biblioteca é das 8h às 16h nos dias úteis.",
+    )
+    try:
+        response = services.ask("tok-bruno", "Qual é o horário da biblioteca?")
+        expect(
+            response["origin"] == "model" and "8h às 16h" in response["answer"],
+            "documento novo não gerou a resposta esperada",
+        )
+        sources = {source["document_id"]: source["title"] for source in response["sources"]}
+        expect(sources.get(doc_id) == title, "o título citado contém metadados editoriais")
     finally:
         services.revoke(token, doc_id)
