@@ -41,4 +41,4 @@ Em `development`, o Jaeger mostrou o mesmo manual nas duas mensagens de sistema,
 
 Itens da [suíte de avaliação](../../evals/README.md) — `inc04-prefixo-reaproveitado`.
 
-O ADR da decisão será vinculado na etapa de documentação das decisões.
+[ADR 0004 — Preservar o prefixo estável do prompt](../adr/0004-preservar-prefixo-do-prompt.md)

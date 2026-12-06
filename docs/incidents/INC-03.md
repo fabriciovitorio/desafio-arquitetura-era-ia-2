@@ -55,4 +55,4 @@ O assistente captura a versão antes da busca e confere se ela continua atual an
 
 Itens da [suíte de avaliação](../../evals/README.md) — `inc03-revogacao-remove-derivados`, `inc03-atualizacao-substitui-versao`.
 
-O ADR da decisão será vinculado na etapa de documentação das decisões.
+[ADR 0003 — Sincronizar índice e caches ao alterar políticas](../adr/0003-sincronizar-indice-e-caches.md)

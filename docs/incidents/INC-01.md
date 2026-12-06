@@ -43,4 +43,4 @@ Um teste no PostgreSQL usou chaves e vetores iguais em duas empresas de teste. C
 
 Itens da [suíte de avaliação](../../evals/README.md) — `inc01-consultas-cache-por-empresa`, `politica-compartilhada-na-empresa`.
 
-O ADR da decisão será vinculado na etapa de documentação das decisões.
+[ADR 0001 — Isolar os caches de respostas por empresa](../adr/0001-isolar-caches-por-empresa.md)

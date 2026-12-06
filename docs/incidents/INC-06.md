@@ -33,4 +33,4 @@ A aplicação envia telemetria ao Collector, que aplica as [regras de redação]
 
 Itens da [suíte de avaliação](../../evals/README.md) — `inc06-producao-sem-conteudo`.
 
-O ADR da decisão será vinculado na etapa de documentação das decisões.
+[ADR 0006 — Controlar a captura e redigir traces antes do Jaeger](../adr/0006-controlar-captura-e-redigir-traces.md)

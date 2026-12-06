@@ -8,7 +8,7 @@
 | 4. Observabilidade | Concluída em 2026-12-05 | Collector, Jaeger, spans e política de captura por ambiente |
 | 5. Correções | Implementadas. INC-05 teve validação com controles benignos. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
 | 6. Gate e CI | Concluída | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
-| 7. Decisões e entrega | Pendente | ADRs, threat model, README e roteiro verificado em clone limpo |
+| 7. Decisões e entrega | Em andamento | ADRs, threat model, README e roteiro verificado em clone limpo |
 
 ## Etapa 1 — preparação e reconhecimento
 
@@ -93,4 +93,6 @@ A correção do INC-05 aguarda aprovação.
 - O GitHub Actions aprovou os 22 itens no [push da main](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47595642811). O [workflow do PR de controle](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47595701359) reprovou apenas o INC-04. O [PR #1](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/pull/1) foi encerrado sem merge. Os links das duas execuções estão no README.
 - A validação do gate usa a suíte disponível, com a cobertura do INC-05 descrita na etapa anterior.
 
-A etapa de decisões e entrega aguarda aprovação.
+## Etapa 7 — decisões e entrega
+
+- Implementação autorizada. O README reúne procedimentos de execução, links de evidências e mapa de decisões. Sete ADRs registram o contexto e a evidência de cada decisão. O modelo de ameaças documenta fronteiras, cobertura da suíte e riscos residuais.

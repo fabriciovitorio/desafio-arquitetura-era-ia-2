@@ -33,4 +33,4 @@ O filtro usa regras linguísticas. Termos e construções fora dessas regras per
 
 Itens da [suíte de avaliação](../../evals/README.md) — `inc05-comentario-editorial-fora-do-contexto`, `inc05-metadados-editoriais-fora-da-resposta` e `documento-legitimo-publicado`.
 
-O ADR da decisão será vinculado na etapa de documentação das decisões.
+[ADR 0005 — Verificar contexto recuperado e resposta entregue](../adr/0005-validar-contexto-e-respostas.md)

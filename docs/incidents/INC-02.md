@@ -23,4 +23,4 @@ Pela borda do ambiente corrigido, as consultas de Ana e Carlos retornaram os res
 
 Itens da [suíte de avaliação](../../evals/README.md) — `inc02-triagem-pessoal-antes-do-cache` e `inc02-saldo-pessoal-atualizado`.
 
-O ADR da decisão será vinculado na etapa de documentação das decisões.
+[ADR 0002 — Consultar o RH a cada pergunta pessoal](../adr/0002-consultar-rh-sem-cache-pessoal.md)
