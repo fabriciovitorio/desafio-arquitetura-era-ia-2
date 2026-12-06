@@ -1,0 +1,44 @@
+name: Gate de qualidade
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Avaliação pareada
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      APP_ENV: production
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Subir ambiente
+        run: |
+          cp .env.example .env
+          docker compose up -d --build --wait --wait-timeout 180
+
+      - name: Executar o gate
+        run: python3 evals/run_gate.py --output evaluation.json
+
+      - name: Publicar relatório de avaliação
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evaluation
+          path: evaluation.json
+          if-no-files-found: ignore
+
+      - name: Mostrar diagnóstico do Compose
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail 30
+
+      - name: Encerrar ambiente
+        if: always()
+        run: docker compose down -v

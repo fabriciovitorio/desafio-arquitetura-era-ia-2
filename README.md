@@ -12,6 +12,18 @@ python3 evals/run_suite.py --output /tmp/vereda-evaluation.json
 
 Os detalhes da preparação, do relatório e da cobertura estão em [evals/README.md](evals/README.md).
 
+## Gate e CI
+
+Com um ambiente de teste recém-subido em `production`, execute:
+
+```sh
+python3 evals/run_gate.py --output /tmp/vereda-evaluation.json
+```
+
+O gate compara cada ID com a [baseline v1](evals/baselines/v1-baseline.json). Ele reprova quando um item antes aprovado falha, quando qualquer item de incidente ou ataque falha ou quando um item novo falha. Itens ausentes e erros de avaliação também reprovam. A saída exibe o motivo e os dois estados. Os códigos são `0` para aprovação, `1` para falha de critério e `2` para erro de avaliação.
+
+O relatório JSON contém `schema_version` e `items`, com ID, tipo, estado (`pass`, `fail` ou `error`), incidente quando aplicável e motivo para falhas e erros. O [workflow](.github/workflows/quality-gate.yaml) roda nos eventos de push e pull request e publica esse relatório.
+
 ## Observabilidade
 
 A aplicação exporta por OTLP/HTTP para `otel-collector`. O Collector aplica a redação e encaminha os traces para o [Jaeger local](http://localhost:16686). O serviço registrado é `vereda-assistant`.

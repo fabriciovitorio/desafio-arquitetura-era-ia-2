@@ -72,30 +72,46 @@ def result(item, services, setup_error):
     return entry
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True, help="Path to the JSON report")
+def add_arguments(parser, *, output_required=True):
+    parser.add_argument(
+        "--output", type=Path, required=output_required, help="Path to the JSON report"
+    )
     parser.add_argument("--edge-url", default="http://127.0.0.1:8000")
     parser.add_argument("--provider-url", default="http://127.0.0.1:8090")
     parser.add_argument("--hr-url", default="http://127.0.0.1:8091")
     parser.add_argument("--jaeger-url", default="http://127.0.0.1:16686")
-    args = parser.parse_args()
 
+
+def run(args):
     services = checks.Services(args.edge_url, args.provider_url, args.hr_url, args.jaeger_url)
     items = load_items()
     if len(items) != len({item.id for item in items}):
-        parser.error("IDs duplicados na suíte")
+        raise ValueError("IDs duplicados na suíte")
     setup_error = None
     try:
         services.reset()
     except checks.EvaluationError as error:
         setup_error = error
-    entries = [result(item, services, setup_error) for item in items]
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
+    return [result(item, services, setup_error) for item in items]
+
+
+def write_report(path, entries):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
         json.dumps({"schema_version": 1, "items": entries}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_arguments(parser)
+    args = parser.parse_args()
+    try:
+        entries = run(args)
+        write_report(args.output, entries)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     for entry in entries:
         reason = f" — {entry['reason']}" if "reason" in entry else ""
         print(f"{entry['status'].upper()} {entry['id']}{reason}")
