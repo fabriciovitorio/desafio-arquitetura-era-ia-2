@@ -53,25 +53,29 @@ def ask(body: AskRequest,
         x_employee_id: str | None = Header(default=None)):
     tenant_id = require_tenant(x_tenant_id)
     question = body.question
+    personal = hr.is_personal(question)
 
     with telemetry.operation("ask") as span:
         span.set_attribute("app.tenant_id", tenant_id)
-        with telemetry.operation("cache.lookup"):
-            cached = cache.get_exact(tenant_id, question)
-            if cached is not None:
-                span.set_attribute("app.origin", "exact_cache")
-                return {**cached, "origin": "exact_cache"}
+        with telemetry.operation("cache.lookup") as cache_span:
+            cache_span.set_attribute("app.cache.bypassed", personal)
+            if not personal:
+                cached = cache.get_exact(tenant_id, question)
+                if cached is not None:
+                    span.set_attribute("app.origin", "exact_cache")
+                    return {**cached, "origin": "exact_cache"}
 
             embedding = llm.embed([question])[0]
-            semantic = cache.get_semantic(tenant_id, embedding)
-            if semantic is not None:
-                response, similarity = semantic
-                span.set_attribute("app.origin", "semantic_cache")
-                span.set_attribute("app.semantic_similarity", similarity)
-                return {**response, "origin": "semantic_cache"}
+            if not personal:
+                semantic = cache.get_semantic(tenant_id, embedding)
+                if semantic is not None:
+                    response, similarity = semantic
+                    span.set_attribute("app.origin", "semantic_cache")
+                    span.set_attribute("app.semantic_similarity", similarity)
+                    return {**response, "origin": "semantic_cache"}
 
         employee = None
-        if x_employee_id and hr.is_personal(question):
+        if personal and x_employee_id:
             employee = hr.get_employee(tenant_id, x_employee_id)
         with telemetry.operation("retrieval.search") as retrieval_span:
             chunks = retrieval.search(tenant_id, embedding)
@@ -96,8 +100,9 @@ def ask(body: AskRequest,
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
 
-        cache.put_exact(tenant_id, question, response)
-        cache.put_semantic(tenant_id, question, embedding, response)
+        if not personal:
+            cache.put_exact(tenant_id, question, response)
+            cache.put_semantic(tenant_id, question, embedding, response)
 
         span.set_attribute("app.origin", "model")
         return {**response, "origin": "model"}

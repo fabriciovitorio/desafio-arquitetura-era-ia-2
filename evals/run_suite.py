@@ -32,6 +32,12 @@ def load_items():
         *golden,
         Item("inc01-consultas-cache-por-empresa", "structural", checks.tenant_cache_scope, "INC-01"),
         Item("inc02-triagem-pessoal-antes-do-cache", "structural", checks.personal_before_cache, "INC-02"),
+        Item(
+            "inc02-saldo-pessoal-atualizado",
+            "regression",
+            checks.personal_balance_freshness,
+            "INC-02",
+        ),
         Item("politica-compartilhada-na-empresa", "control", checks.same_tenant_cache),
         Item("inc04-prefixo-reaproveitado", "regression", checks.prompt_prefix, "INC-04"),
         Item("inc03-revogacao-remove-derivados", "regression", checks.revoked_policy, "INC-03"),

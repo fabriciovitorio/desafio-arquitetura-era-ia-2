@@ -6,7 +6,7 @@
 | 2. Diagnóstico | Documentado em 2026-12-05, com limitações registradas | Evidências e causas dos seis incidentes em `docs/incidents/` |
 | 3. Suíte e baseline | Baseline defensiva validada em 2026-12-05, com cobertura do enunciado incompleta | Suíte defensiva, relatório JSON e tag local `v1-baseline` |
 | 4. Observabilidade | Concluída em 2026-12-05 | Collector, Jaeger, spans e política de captura por ambiente |
-| 5. Correções | INC-01 concluído. INC-02 aguarda aprovação. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
+| 5. Correções | INC-01 e INC-02 concluídos. INC-04 aguarda aprovação. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
 | 6. Gate e CI | Pendente | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
 | 7. Decisões e entrega | Pendente | ADRs, threat model, README e roteiro verificado em clone limpo |
 
@@ -53,3 +53,11 @@ A primeira correção, INC-01, aguarda aprovação.
 - A suíte completa registrou 15 itens aprovados, cinco reprovações de correções pendentes e zero erros de avaliação. O item `inc01-consultas-cache-por-empresa` passou.
 
 A correção do INC-02 aguarda aprovação.
+
+## Etapa 5 — INC-02
+
+- A triagem ocorre antes das consultas aos caches. Perguntas pessoais consultam o RH a cada requisição e não são lidas nem gravadas nos caches de respostas.
+- Pela borda, Ana recebeu 18 dias e Carlos recebeu 7 dias para a mesma pergunta. Depois de uma atualização no RH simulado, a consulta seguinte de Carlos retornou 5 dias e a de Ana continuou retornando 18 dias. As respostas pessoais tiveram `origin: model` e o PostgreSQL confirmou ausência de registros para as perguntas pessoais testadas.
+- A suíte completa registrou 17 itens aprovados, quatro reprovações de correções pendentes e zero erros de avaliação. O novo item `inc02-saldo-pessoal-atualizado` passou. O item de cache compartilhado para políticas continuou passando.
+
+A correção do INC-04 aguarda aprovação.

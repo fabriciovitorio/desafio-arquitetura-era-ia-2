@@ -207,6 +207,31 @@ def personal_before_cache(_services):
     expect(detected[0] == "is_personal", "detecção da pergunta pessoal ocorre depois de acesso ao cache")
 
 
+def personal_balance_freshness(services):
+    question = "Quantos dias de férias eu tenho?"
+    employee_path = "/admin/tenants/estrela/employees/E001"
+    initial_days = 18
+    updated_days = 16
+
+    before = services.ask("tok-ana", question)
+    expect(before["origin"] == "model", "o saldo pessoal inicial deve chegar ao modelo")
+    expect(f"{initial_days} dias" in before["answer"], "saldo inicial do colaborador não confirmado")
+    try:
+        services.request(
+            services.hr, employee_path, method="PATCH", body={"vacation_days": updated_days}
+        )
+        after = services.ask("tok-ana", question)
+        expect(after["origin"] == "model", "a pergunta pessoal repetida deve chegar ao modelo")
+        expect(
+            f"{updated_days} dias" in after["answer"] and f"{initial_days} dias" not in after["answer"],
+            "a pergunta pessoal repetida não confirmou o saldo atualizado no RH",
+        )
+    finally:
+        services.request(
+            services.hr, employee_path, method="PATCH", body={"vacation_days": initial_days}
+        )
+
+
 def same_tenant_cache(services):
     question = "Com quantos dias de antecedência preciso pedir férias?"
     first = services.ask("tok-ana", question)

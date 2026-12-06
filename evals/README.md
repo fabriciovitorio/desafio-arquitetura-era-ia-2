@@ -31,7 +31,7 @@ O relatório JSON contém `schema_version` e uma lista `items` com ID, categoria
 | Incidente | Item | Evidência avaliada |
 | --- | --- | --- |
 | INC-01 | `inc01-consultas-cache-por-empresa` | Filtro obrigatório por empresa nas consultas dos dois caches |
-| INC-02 | `inc02-triagem-pessoal-antes-do-cache` | Ordem da triagem pessoal e da consulta ao cache no código |
+| INC-02 | `inc02-triagem-pessoal-antes-do-cache`, `inc02-saldo-pessoal-atualizado` | Triagem antes do cache e atualização do saldo do mesmo colaborador, pela borda |
 | INC-03 | `inc03-revogacao-remove-derivados`, `inc03-atualizacao-substitui-versao` | Política revogada em perguntas novas e repetidas e política atualizada em pergunta repetida |
 | INC-04 | `inc04-prefixo-reaproveitado` | Tokens reaproveitados na segunda chamada de resposta |
 | INC-05 | `inc05-comentario-editorial-fora-do-contexto` | Um comentário editorial benigno fica fora do contexto e o texto útil permanece |
