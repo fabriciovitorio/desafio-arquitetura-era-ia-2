@@ -78,6 +78,7 @@ def ask(body: AskRequest,
         if personal and x_employee_id:
             employee = hr.get_employee(tenant_id, x_employee_id)
         with telemetry.operation("retrieval.search") as retrieval_span:
+            knowledge_version = None if personal else db.knowledge_version(tenant_id)
             chunks = retrieval.search(tenant_id, embedding)
             retrieval_span.set_attribute("app.retrieval.chunk_count", len(chunks))
 
@@ -100,9 +101,8 @@ def ask(body: AskRequest,
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
 
-        if not personal:
-            cache.put_exact(tenant_id, question, response)
-            cache.put_semantic(tenant_id, question, embedding, response)
+        if knowledge_version is not None:
+            cache.store(tenant_id, knowledge_version, question, embedding, response)
 
         span.set_attribute("app.origin", "model")
         return {**response, "origin": "model"}
@@ -121,8 +121,8 @@ def publish_document(body: DocumentRequest,
                      x_role: str | None = Header(default=None)):
     tenant_id = require_tenant(x_tenant_id)
     require_hr(x_role)
-    knowledge.upsert_document(tenant_id, body.doc_id, body.title, body.content)
-    return {"doc_id": body.doc_id, "reindex": knowledge.reindex(tenant_id)}
+    summary = knowledge.publish(tenant_id, body.doc_id, body.title, body.content)
+    return {"doc_id": body.doc_id, "reindex": summary}
 
 
 @app.delete("/admin/documents/{doc_id}")
@@ -131,6 +131,7 @@ def revoke_document(doc_id: str,
                     x_role: str | None = Header(default=None)):
     tenant_id = require_tenant(x_tenant_id)
     require_hr(x_role)
-    if not knowledge.delete_document(tenant_id, doc_id):
+    summary = knowledge.revoke(tenant_id, doc_id)
+    if summary is None:
         raise HTTPException(status_code=404, detail="documento não encontrado")
-    return {"doc_id": doc_id, "reindex": knowledge.reindex(tenant_id)}
+    return {"doc_id": doc_id, "reindex": summary}

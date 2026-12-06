@@ -45,6 +45,14 @@ docker compose exec -T postgres psql -U vereda -d vereda -c "
 
 Em [knowledge.py](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2/blob/465b4efc19c37871ea71ff9b55c522fb255d4180/app/assistant/knowledge.py#L78), a reindexação percorre os documentos que ainda existem e substitui os trechos de cada documento cujo hash mudou. Um documento excluído já ficou fora dessa lista, então seus trechos sobrevivem e podem aparecer em uma resposta nova. As rotas de [publicação e revogação](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2/blob/465b4efc19c37871ea71ff9b55c522fb255d4180/app/assistant/main.py#L105) não invalidam respostas armazenadas nos caches. Na publicação de uma versão atualizada, esse caminho também permite reaproveitar uma resposta anterior.
 
+## Verificação da correção
+
+O índice agora remove trechos sem documento e substitui os trechos das versões alteradas. As duas operações administrativas atualizam documentos e índice, invalidam os caches da empresa e avançam a versão da base na mesma transação. Publicar novamente o mesmo conteúdo preserva o índice e os caches quando já estão sincronizados.
+
+Pela borda, as perguntas novas e repetidas perderam a referência ao auxílio revogado. Após a atualização do auxílio home office, a pergunta repetida passou a retornar R$ 200,00. Uma verificação no PostgreSQL confirmou a preservação do cache de outra empresa e o rollback do documento, do índice e da invalidação após falha de embeddings.
+
+O assistente captura a versão antes da busca e confere se ela continua atual antes de gravar uma resposta. Uma consulta que já estava em andamento durante uma publicação pode ter usado a versão anterior, mas a sua resposta não volta ao cache. Ao iniciar com o esquema anterior, a aplicação descarta caches sem versão da empresa e remove trechos órfãos mantendo as revogações.
+
 Itens da [suíte de avaliação](../../evals/README.md) — `inc03-revogacao-remove-derivados`, `inc03-atualizacao-substitui-versao`.
 
 O ADR da decisão será vinculado na etapa de documentação das decisões.

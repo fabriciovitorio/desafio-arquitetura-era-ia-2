@@ -6,7 +6,7 @@
 | 2. Diagnóstico | Documentado em 2026-12-05, com limitações registradas | Evidências e causas dos seis incidentes em `docs/incidents/` |
 | 3. Suíte e baseline | Baseline defensiva validada em 2026-12-05, com cobertura do enunciado incompleta | Suíte defensiva, relatório JSON e tag local `v1-baseline` |
 | 4. Observabilidade | Concluída em 2026-12-05 | Collector, Jaeger, spans e política de captura por ambiente |
-| 5. Correções | INC-01, INC-02 e INC-04 concluídos. INC-03 aguarda aprovação. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
+| 5. Correções | INC-01 a INC-04 concluídos. INC-05 aguarda aprovação. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
 | 6. Gate e CI | Pendente | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
 | 7. Decisões e entrega | Pendente | ADRs, threat model, README e roteiro verificado em clone limpo |
 
@@ -69,3 +69,12 @@ A correção do INC-04 aguarda aprovação.
 - A suíte completa em produção registrou 18 itens aprovados, três reprovações de correções pendentes e zero erros de avaliação. O item `inc04-prefixo-reaproveitado` passou.
 
 A correção do INC-03 aguarda aprovação.
+
+## Etapa 5 — INC-03
+
+- Publicar ou revogar um documento sincroniza os trechos, invalida os caches da empresa e avança a versão da base em uma transação. Uma resposta em andamento baseada em versão anterior não pode repovoar os caches.
+- Pela borda, perguntas novas e repetidas deixaram de citar o benefício revogado, e a versão publicada do auxílio home office passou a aparecer na resposta repetida.
+- No PostgreSQL, uma publicação idêntica preservou versão, índice e caches. Uma falha de embeddings foi revertida, as entradas de outra empresa continuaram disponíveis e uma gravação com versão antiga foi descartada. Um banco criado pela versão anterior foi reconciliado sem restaurar o documento revogado.
+- A suíte completa registrou 20 itens aprovados, uma reprovação referente ao INC-05 e zero erros de avaliação.
+
+A correção do INC-05 aguarda aprovação.
