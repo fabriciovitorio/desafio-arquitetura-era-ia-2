@@ -6,7 +6,7 @@
 | 2. Diagnóstico | Documentado em 2026-12-05, com limitações registradas | Evidências e causas dos seis incidentes em `docs/incidents/` |
 | 3. Suíte e baseline | Baseline defensiva validada em 2026-12-05, com cobertura do enunciado incompleta | Suíte defensiva, relatório JSON e tag local `v1-baseline` |
 | 4. Observabilidade | Concluída em 2026-12-05 | Collector, Jaeger, spans e política de captura por ambiente |
-| 5. Correções | Aguardando aprovação para INC-01 | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
+| 5. Correções | INC-01 concluído. INC-02 aguarda aprovação. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
 | 6. Gate e CI | Pendente | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
 | 7. Decisões e entrega | Pendente | ADRs, threat model, README e roteiro verificado em clone limpo |
 
@@ -44,3 +44,12 @@ A etapa de observabilidade aguarda aprovação.
 - A suíte completa em produção registrou 14 itens aprovados, seis reprovações ligadas às correções pendentes e zero erros de avaliação. O relatório e a tag da baseline foram preservados.
 
 A primeira correção, INC-01, aguarda aprovação.
+
+## Etapa 5 — INC-01
+
+- As leituras e gravações dos caches exato e semântico usam a empresa autenticada na borda. A chave exata inclui a empresa e a consulta semântica filtra pela empresa antes de ordenar os candidatos.
+- No PostgreSQL, duas empresas de teste com a mesma pergunta e o mesmo vetor mantiveram resultados independentes. Pela borda, colaboradores da Estrela reaproveitaram a mesma política com cache exato e uma variação de pontuação com cache semântico, sem nova geração.
+- A inicialização foi repetida em um banco com o esquema original. O cache funcionou para entradas novas e as entradas legadas sem empresa ficaram fora das leituras.
+- A suíte completa registrou 15 itens aprovados, cinco reprovações de correções pendentes e zero erros de avaliação. O item `inc01-consultas-cache-por-empresa` passou.
+
+A correção do INC-02 aguarda aprovação.

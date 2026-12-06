@@ -3,6 +3,7 @@
 import ast
 import importlib
 import json
+import re
 import sys
 import time
 from dataclasses import dataclass
@@ -179,13 +180,15 @@ def tenant_cache_scope(_services):
     missing = []
     for name in ("get_exact", "get_semantic"):
         function = assistant_function("cache.py", name)
-        tenant_references = any(
-            isinstance(node, ast.Name) and node.id == "tenant_id"
+        tenant_filter = any(
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and re.search(r"\bWHERE\s+tenant_id\s*=\s*%s", node.value, re.IGNORECASE)
             for node in ast.walk(function)
         )
-        if not tenant_references:
+        if not tenant_filter:
             missing.append(name)
-    expect(not missing, f"consultas de cache sem referência à empresa: {', '.join(missing)}")
+    expect(not missing, f"consultas de cache sem filtro por empresa: {', '.join(missing)}")
 
 
 def personal_before_cache(_services):
