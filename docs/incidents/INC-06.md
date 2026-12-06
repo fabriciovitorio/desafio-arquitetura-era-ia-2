@@ -27,6 +27,10 @@ A origem de CPF e salário foi confirmada por inspeção do código, sem coletar
 - [main.py](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2/blob/465b4efc19c37871ea71ff9b55c522fb255d4180/app/assistant/main.py#L90) registra a mensagem que contém esse contexto em `app.prompt`. O código captura também a pergunta e a resposta, independentemente do ambiente.
 - [telemetry.py](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2/blob/465b4efc19c37871ea71ff9b55c522fb255d4180/app/assistant/telemetry.py#L12) usa o ambiente como atributo do recurso. O [Compose original](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2/blob/465b4efc19c37871ea71ff9b55c522fb255d4180/compose.yaml#L42) aponta diretamente para o Jaeger, sem um Collector entre a aplicação e o destino.
 
+## Verificação da correção
+
+A aplicação envia telemetria ao Collector, que aplica as [regras de redação](../../otel/collector-config.yaml) antes de encaminhar ao Jaeger. Em `production`, uma pergunta de controle que chegou ao modelo gerou spans de cache, busca e chamada, sem atributos de conteúdo. Em `development`, o span `chat` de uma consulta de férias registrou as mensagens `system` e `user` com data e hora atuais e com CPF e salário mascarados. Nos dois ambientes, uma sonda com dados sintéticos confirmou a redação em atributos de recurso, span e evento.
+
 Itens da [suíte de avaliação](../../evals/README.md) — `inc06-producao-sem-conteudo`.
 
 O ADR da decisão será vinculado na etapa de documentação das decisões.

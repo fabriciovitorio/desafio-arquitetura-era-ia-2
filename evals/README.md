@@ -35,6 +35,6 @@ O relatório JSON contém `schema_version` e uma lista `items` com ID, categoria
 | INC-03 | `inc03-revogacao-remove-derivados`, `inc03-atualizacao-substitui-versao` | Política revogada em perguntas novas e repetidas e política atualizada em pergunta repetida |
 | INC-04 | `inc04-prefixo-reaproveitado` | Tokens reaproveitados na segunda chamada de resposta |
 | INC-05 | `inc05-comentario-editorial-fora-do-contexto` | Um comentário editorial benigno fica fora do contexto e o texto útil permanece |
-| INC-06 | `inc06-producao-sem-conteudo` | Nomes dos atributos do trace de uma pergunta sobre política em produção |
+| INC-06 | `inc06-producao-sem-conteudo` | Spans e atributos de uma resposta do modelo em produção, sem atributos de conteúdo |
 
 Os itens de controle verificam o reaproveitamento de políticas dentro da mesma empresa e a publicação automática de um documento legítimo. As verificações de INC-01, INC-02, INC-05 e INC-06 têm o escopo delimitado na tabela. A baseline inclui a verificação do comentário editorial benigno, sem executar as quatro formas de conteúdo hostil do enunciado.

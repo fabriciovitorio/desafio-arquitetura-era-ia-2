@@ -140,6 +140,27 @@ def production_content(services):
             if model_response:
                 exposed = {tag["key"] for span in spans for tag in span["tags"]} & CONTENT_TAGS
                 expect(not exposed, f"atributos de conteúdo em production: {', '.join(sorted(exposed))}")
+                names = {span["operationName"]: span for span in spans}
+                expect(
+                    {"ask", "cache.lookup", "retrieval.search", "chat"} <= names.keys(),
+                    "faltam spans de cache, busca ou chamada ao modelo",
+                )
+                root = {tag["key"]: tag["value"] for tag in names["ask"]["tags"]}
+                expect(
+                    root.get("app.tenant_id") == "boreal" and root.get("app.origin") == "model",
+                    "span raiz não identifica a empresa ou a origem esperada",
+                )
+                model = {tag["key"]: tag["value"] for tag in names["chat"]["tags"]}
+                expected_usage = {
+                    "gen_ai.usage.input_tokens",
+                    "gen_ai.usage.output_tokens",
+                    "gen_ai.usage.cache_read.input_tokens",
+                }
+                expect(
+                    all(type(model.get(key)) is int and model[key] >= 0 for key in expected_usage)
+                    and model.get("gen_ai.request.model") == "gpt-fake-large",
+                    "span do modelo sem os atributos de modelo e uso esperados",
+                )
                 return
         time.sleep(0.25)
     raise EvaluationError("Jaeger não retornou um trace novo da pergunta de controle")

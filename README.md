@@ -12,6 +12,34 @@ python3 evals/run_suite.py --output /tmp/vereda-evaluation.json
 
 Os detalhes da preparação, do relatório e da cobertura estão em [evals/README.md](evals/README.md).
 
+## Observabilidade
+
+A aplicação exporta por OTLP/HTTP para `otel-collector`. O Collector aplica a redação e encaminha os traces para o [Jaeger local](http://localhost:16686). O serviço registrado é `vereda-assistant`.
+
+| Span | Atributos e etapas |
+| --- | --- |
+| `ask` | Empresa em `app.tenant_id` e origem em `app.origin` |
+| `cache.lookup` | Consultas aos caches de resposta, incluindo o embedding necessário ao cache semântico |
+| `retrieval.search` | Busca vetorial e quantidade de trechos recuperados |
+| `chat` | `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` e `gen_ai.usage.cache_read.input_tokens` |
+
+Para subir em produção, rode na raiz do repositório:
+
+```sh
+cp .env.example .env
+APP_ENV=production docker compose up -d --build --wait
+```
+
+Em `production`, a aplicação registra metadados operacionais. Quando uma operação falha, o span registra o status de erro sem incluir o texto da exceção. Para subir em desenvolvimento:
+
+```sh
+APP_ENV=development docker compose up -d --wait
+```
+
+Em `development`, abra no Jaeger o span `chat` de uma pergunta que chegou ao modelo. O atributo `gen_ai.input.messages` contém as mensagens `system` e `user`, incluindo data e hora em `system`. Use uma pergunta inédita para evitar uma resposta do cache. Para voltar a produção, rode `APP_ENV=production docker compose up -d --wait`. A troca de ambiente afeta os novos traces. Para validar a configuração de produção com um histórico vazio, use um ambiente de teste novo.
+
+Nos dois ambientes, o [Collector](otel/collector-config.yaml) remove atributos com chaves de CPF ou salário e mascara CPFs formatados e valores monetários em formato brasileiro nos atributos de traces. A máscara de valores monetários se aplica também aos valores de políticas e benefícios. Os traces de desenvolvimento destinam-se ao ambiente de teste.
+
 ## Descrição
 
 Neste desafio você recebe um assistente com IA que já está em produção, com cache de respostas, RAG sobre os documentos de cada empresa cliente e telemetria, e uma pasta com seis incidentes abertos pelo suporte. Nenhum deles derrubou o sistema: todos responderam `200`. Sua missão é enxergar o que está acontecendo, transformar cada incidente em um teste que reprova, corrigir a arquitetura e provar, com um gate de qualidade que roda no seu computador e no GitHub Actions, que nenhum deles volta.

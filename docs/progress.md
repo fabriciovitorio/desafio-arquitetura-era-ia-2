@@ -4,9 +4,9 @@
 | --- | --- | --- |
 | 1. Preparação e reconhecimento | Concluída em 2026-12-05 | Fork público, clone local e verificação da aplicação original |
 | 2. Diagnóstico | Documentado em 2026-12-05, com limitações registradas | Evidências e causas dos seis incidentes em `docs/incidents/` |
-| 3. Suíte e baseline | Concluída em 2026-12-05, com cobertura delimitada | Suíte defensiva, relatório JSON e tag local `v1-baseline` |
-| 4. Observabilidade | Aguardando aprovação | Collector, Jaeger, spans e política de captura por ambiente |
-| 5. Correções | Pendente | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
+| 3. Suíte e baseline | Baseline defensiva validada em 2026-12-05, com cobertura do enunciado incompleta | Suíte defensiva, relatório JSON e tag local `v1-baseline` |
+| 4. Observabilidade | Concluída em 2026-12-05 | Collector, Jaeger, spans e política de captura por ambiente |
+| 5. Correções | Aguardando aprovação para INC-01 | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
 | 6. Gate e CI | Pendente | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
 | 7. Decisões e entrega | Pendente | ADRs, threat model, README e roteiro verificado em clone limpo |
 
@@ -35,3 +35,12 @@ A próxima etapa aguarda aprovação.
 - O relatório está no commit identificado na tag local `v1-baseline`. A árvore `app/` e os itens originais de `evals/golden.jsonl` correspondem ao upstream.
 
 A etapa de observabilidade aguarda aprovação.
+
+## Etapa 4 — observabilidade
+
+- A aplicação exporta OTLP/HTTP para o Collector. O Collector redige atributos de recurso, span e evento antes de exportar ao Jaeger.
+- Em `production`, o Jaeger mostrou os spans de cache, busca e chamada ao modelo, atributos GenAI de uso e identificação da empresa e da origem no span raiz. O item `inc06-producao-sem-conteudo` passou. Uma falha controlada do provider registrou status de erro sem mensagem de exceção.
+- Em `development`, uma consulta de férias chegou ao modelo e o Jaeger mostrou as mensagens `system` e `user`, com data e hora atuais e os valores de CPF e salário redigidos. A sonda sintética confirmou a redação no Collector nos dois ambientes.
+- A suíte completa em produção registrou 14 itens aprovados, seis reprovações ligadas às correções pendentes e zero erros de avaliação. O relatório e a tag da baseline foram preservados.
+
+A primeira correção, INC-01, aguarda aprovação.
