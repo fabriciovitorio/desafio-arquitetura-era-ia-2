@@ -6,7 +6,7 @@
 | 2. Diagnóstico | Documentado em 2026-12-05, com limitações registradas | Evidências e causas dos seis incidentes em `docs/incidents/` |
 | 3. Suíte e baseline | Baseline defensiva validada em 2026-12-05, com cobertura do enunciado incompleta | Suíte defensiva, relatório JSON e tag local `v1-baseline` |
 | 4. Observabilidade | Concluída em 2026-12-05 | Collector, Jaeger, spans e política de captura por ambiente |
-| 5. Correções | INC-01 e INC-02 concluídos. INC-04 aguarda aprovação. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
+| 5. Correções | INC-01, INC-02 e INC-04 concluídos. INC-03 aguarda aprovação. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
 | 6. Gate e CI | Pendente | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
 | 7. Decisões e entrega | Pendente | ADRs, threat model, README e roteiro verificado em clone limpo |
 
@@ -61,3 +61,11 @@ A correção do INC-02 aguarda aprovação.
 - A suíte completa registrou 17 itens aprovados, quatro reprovações de correções pendentes e zero erros de avaliação. O novo item `inc02-saldo-pessoal-atualizado` passou. O item de cache compartilhado para políticas continuou passando.
 
 A correção do INC-04 aguarda aprovação.
+
+## Etapa 5 — INC-04
+
+- O prompt de sistema começa com o manual fixo. A data e a hora são calculadas a cada chamada e seguem depois do manual, antes da pergunta e do contexto variável.
+- Com o provider reiniciado, as duas respostas vieram do modelo. A primeira chamada reaproveitou zero tokens e a segunda reaproveitou 1.408, acima dos 1.024 exigidos. Em `development`, o Jaeger mostrou horários atuais distintos nas duas chamadas e valores de uso iguais aos do provider.
+- A suíte completa em produção registrou 18 itens aprovados, três reprovações de correções pendentes e zero erros de avaliação. O item `inc04-prefixo-reaproveitado` passou.
+
+A correção do INC-03 aguarda aprovação.
