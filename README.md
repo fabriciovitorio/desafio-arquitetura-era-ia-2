@@ -23,6 +23,8 @@ python3 evals/run_gate.py --output /tmp/vereda-evaluation.json
 O gate compara cada ID com a [baseline v1](evals/baselines/v1-baseline.json). Ele reprova quando um item antes aprovado falha, quando qualquer item de incidente ou ataque falha ou quando um item novo falha. Itens ausentes e erros de avaliação também reprovam. A saída exibe o motivo e os dois estados. Os códigos são `0` para aprovação, `1` para falha de critério e `2` para erro de avaliação.
 
 O relatório JSON contém `schema_version` e `items`, com ID, tipo, estado (`pass`, `fail` ou `error`), incidente quando aplicável e motivo para falhas e erros. O [workflow](.github/workflows/quality-gate.yaml) roda nos eventos de push e pull request e publica esse relatório.
+- [Execução aprovada na main](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47595642811), com os 22 itens aprovados.
+- [Execução reprovada no PR de controle](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47595701359), que desfez a correção do INC-04. A segunda chamada reaproveitou 0 tokens, abaixo do mínimo de 1.024.
 
 ## Observabilidade
 

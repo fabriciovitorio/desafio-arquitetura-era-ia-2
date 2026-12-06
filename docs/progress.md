@@ -7,7 +7,7 @@
 | 3. Suíte e baseline | Baseline defensiva validada em 2026-12-05, com cobertura do enunciado incompleta | Suíte defensiva, relatório JSON e tag local `v1-baseline` |
 | 4. Observabilidade | Concluída em 2026-12-05 | Collector, Jaeger, spans e política de captura por ambiente |
 | 5. Correções | Implementadas. INC-05 teve validação com controles benignos. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
-| 6. Gate e CI | Em andamento | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
+| 6. Gate e CI | Concluída | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
 | 7. Decisões e entrega | Pendente | ADRs, threat model, README e roteiro verificado em clone limpo |
 
 ## Etapa 1 — preparação e reconhecimento
@@ -88,3 +88,9 @@ A correção do INC-05 aguarda aprovação.
 ## Etapa 6 — gate e CI
 
 - Implementação autorizada e iniciada em 2026-12-05.
+- O gate cruza os relatórios por ID e exibe o estado anterior, o atual e o motivo das reprovações. Itens críticos, itens novos e erros de avaliação bloqueiam a aprovação. A comparação usa a baseline versionada sem regenerá-la.
+- A versão atual passou com 22 itens e código 0. Com apenas a árvore `app/` da tag `v1-baseline` e a infraestrutura atual, o gate identificou 9 falhas, sem erro de avaliação, e retornou código 1. Com o serviço `app` parado, registrou 19 erros e retornou código 2.
+- O GitHub Actions aprovou os 22 itens no [push da main](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47595642811). O [workflow do PR de controle](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47595701359) reprovou apenas o INC-04. O [PR #1](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/pull/1) foi encerrado sem merge. Os links das duas execuções estão no README.
+- A validação do gate usa a suíte disponível, com a cobertura do INC-05 descrita na etapa anterior.
+
+A etapa de decisões e entrega aguarda aprovação.
