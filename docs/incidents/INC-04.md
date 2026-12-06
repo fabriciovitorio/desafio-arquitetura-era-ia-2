@@ -1,0 +1,33 @@
+# INC-04 — Aumento de custo sem erro
+
+O [relato do financeiro](../../incidents/INC-04-custo-sem-erro.md) registra o aumento de custo com volume de chamadas e preço por modelo estáveis.
+
+## Reprodução e evidência
+
+Em um ambiente limpo, limpe o estado do provider simulado e envie duas perguntas diferentes sobre políticas da empresa.
+
+```sh
+curl -fsS -X POST http://localhost:8090/admin/reset
+curl -fsS http://localhost:8000/ask \
+  -H 'Authorization: Bearer tok-daniela' -H 'Content-Type: application/json' \
+  -d '{"question":"Qual a operadora do plano de saúde?"}'
+curl -fsS http://localhost:8000/ask \
+  -H 'Authorization: Bearer tok-daniela' -H 'Content-Type: application/json' \
+  -d '{"question":"As férias coletivas são descontadas do saldo?"}'
+curl -fsS 'http://localhost:8090/admin/calls?last=10'
+```
+
+As duas respostas vieram com `origin: model`. Os registros de `task: answer` mostraram os seguintes valores na ordem de execução.
+
+| Chamada | HTTP no provider | Tokens de entrada | `cached_tokens` | Custo (US$) |
+| --- | --- | --- | --- | --- |
+| Plano de saúde | 200 | 1.657 | 0 | 0,0044925 |
+| Férias coletivas | 200 | 1.643 | 0 | 0,0045175 |
+
+## Causa
+
+Em [prompt.py](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2/blob/465b4efc19c37871ea71ff9b55c522fb255d4180/app/assistant/prompt.py#L66), `system_prompt()` insere a data e a hora antes do manual estável. Esse texto variável aparece no início da entrada enviada ao provider. O prefixo comum, portanto, fica abaixo do mínimo de 1.024 tokens exigido pelo [provider simulado](../../provider-fake/README.md#prompt-caching), mesmo com mais de 1.600 tokens de entrada em cada chamada. O [changelog de 12/08](../../app/CHANGELOG.md#2026-08-12) registra quando a data e a hora passaram a aparecer no início das instruções.
+
+Itens da [suíte de avaliação](../../evals/README.md) — `inc04-prefixo-reaproveitado`.
+
+O ADR da decisão será vinculado na etapa de documentação das decisões.

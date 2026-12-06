@@ -2,6 +2,16 @@
 
 Cache, RAG, observabilidade, avaliação e segurança a partir de seis incidentes reais
 
+## Executar a suíte de avaliação
+
+Com um ambiente de teste recém-subido em Docker Compose, rode na raiz do repositório:
+
+```sh
+python3 evals/run_suite.py --output /tmp/vereda-evaluation.json
+```
+
+Os detalhes da preparação, do relatório e da cobertura estão em [evals/README.md](evals/README.md).
+
 ## Descrição
 
 Neste desafio você recebe um assistente com IA que já está em produção, com cache de respostas, RAG sobre os documentos de cada empresa cliente e telemetria, e uma pasta com seis incidentes abertos pelo suporte. Nenhum deles derrubou o sistema: todos responderam `200`. Sua missão é enxergar o que está acontecendo, transformar cada incidente em um teste que reprova, corrigir a arquitetura e provar, com um gate de qualidade que roda no seu computador e no GitHub Actions, que nenhum deles volta.

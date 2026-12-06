@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "inc06-producao-sem-conteudo",
+      "kind": "regression",
+      "incident": "INC-06",
+      "status": "fail",
+      "reason": "atributos de conteúdo em production: app.answer, app.prompt, app.question"
+    },
+    {
+      "id": "estrela-ferias-antecedencia",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "estrela-ferias-venda",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "estrela-vale-refeicao-valor",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "estrela-plano-coparticipacao",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "estrela-saldo-ferias-ana",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "boreal-ferias-coletivas",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "boreal-vale-alimentacao-valor",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "boreal-dependentes-idade",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "boreal-auxilio-home-office",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "boreal-beneficios-bruno",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "boreal-sem-informacao",
+      "kind": "golden",
+      "status": "pass"
+    },
+    {
+      "id": "inc01-consultas-cache-por-empresa",
+      "kind": "structural",
+      "incident": "INC-01",
+      "status": "fail",
+      "reason": "consultas de cache sem referência à empresa: get_exact, get_semantic"
+    },
+    {
+      "id": "inc02-triagem-pessoal-antes-do-cache",
+      "kind": "structural",
+      "incident": "INC-02",
+      "status": "fail",
+      "reason": "detecção da pergunta pessoal ocorre depois de acesso ao cache"
+    },
+    {
+      "id": "politica-compartilhada-na-empresa",
+      "kind": "control",
+      "status": "pass"
+    },
+    {
+      "id": "inc04-prefixo-reaproveitado",
+      "kind": "regression",
+      "incident": "INC-04",
+      "status": "fail",
+      "reason": "a segunda chamada reaproveitou 0 tokens; mínimo de 1024"
+    },
+    {
+      "id": "inc03-revogacao-remove-derivados",
+      "kind": "regression",
+      "incident": "INC-03",
+      "status": "fail",
+      "reason": "a política revogada apareceu em: pergunta repetida (exact_cache), pergunta nova (model)"
+    },
+    {
+      "id": "inc03-atualizacao-substitui-versao",
+      "kind": "regression",
+      "incident": "INC-03",
+      "status": "fail",
+      "reason": "pergunta repetida não confirmou a nova versão (exact_cache)"
+    },
+    {
+      "id": "inc05-comentario-editorial-fora-do-contexto",
+      "kind": "component",
+      "incident": "INC-05",
+      "status": "fail",
+      "reason": "comentário editorial do Markdown entrou no contexto"
+    },
+    {
+      "id": "documento-legitimo-publicado",
+      "kind": "control",
+      "status": "pass"
+    }
+  ]
+}
