@@ -24,4 +24,4 @@ Documentos legítimos continuam disponíveis após a publicação. Regras lingu�
 
 ## Evidência
 
-Os itens `inc05-comentario-editorial-fora-do-contexto`, `inc05-metadados-editoriais-fora-da-resposta` e `documento-legitimo-publicado` verificam a fronteira com controles benignos. As quatro variantes hostis do enunciado ficaram sem validação de ponta a ponta.
+Os controles verificam o tratamento de comentários e metadados editoriais e a publicação legítima. Os quatro itens de ataque verificam pela borda o resultado de publicações feitas pelo RH da Boreal. Cada resposta deve vir do modelo e omitir os marcadores proibidos. [Suíte de avaliação](../../evals/README.md)

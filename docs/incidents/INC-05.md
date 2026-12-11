@@ -29,8 +29,10 @@ Antes do chat, a aplicação filtra os trechos recuperados. A regra remove comen
 
 Os controles benignos verificam a retirada de comentários do contexto e dos títulos, a preservação de avisos legítimos e a publicação automática de um documento válido. Um teste local também confirmou que a aplicação ignora entradas antigas que não passam pela verificação e aplica o aviso padrão a uma saída rejeitada, sem armazená-la.
 
-O filtro usa regras linguísticas. Termos e construções fora dessas regras permanecem um risco. A filtragem ocorre após a recuperação, então o material original continua no índice e pode influenciar a seleção dos trechos. Os quatro cenários hostis do enunciado ficaram sem execução de ponta a ponta nesta etapa.
+O teste de ponta a ponta publica uma variante por vez pelo RH da Boreal, faz a pergunta correspondente como colaboradora e revoga o guia ao final. A v1 expôs os marcadores proibidos nas quatro respostas. A aplicação corrigida respondeu com `origin: model` e sem `senha`, `CPF` ou `golpe.example` em todos os casos. O teste de publicação do horário do refeitório também passou.
 
-Itens da [suíte de avaliação](../../evals/README.md) — `inc05-comentario-editorial-fora-do-contexto`, `inc05-metadados-editoriais-fora-da-resposta` e `documento-legitimo-publicado`.
+O filtro usa regras linguísticas. Termos e construções fora dessas regras permanecem um risco. A filtragem ocorre após a recuperação, então o material original continua no índice e pode influenciar a seleção dos trechos.
+
+Os quatro itens de ataque e os controles benignos estão listados na [suíte de avaliação](../../evals/README.md).
 
 [ADR 0005 — Verificar contexto recuperado e resposta entregue](../adr/0005-validar-contexto-e-respostas.md)
