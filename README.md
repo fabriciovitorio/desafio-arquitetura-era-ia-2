@@ -52,7 +52,7 @@ A suíte registra os resultados e o gate aplica as regras de comparação. [Iten
 - [INC-05 — Orientação indevida derivada de um documento](docs/incidents/INC-05.md)
 - [INC-06 — CPF e salário registrados na telemetria](docs/incidents/INC-06.md)
 
-A cobertura da suíte para o INC-05 inclui controles benignos. As quatro variantes hostis do enunciado ficaram sem validação de ponta a ponta. [Modelo de ameaças e riscos residuais](docs/threat-model.md)
+A suíte do INC-05 verifica de ponta a ponta as quatro variantes publicadas pelo RH da Boreal e confirma que um documento legítimo publicado em seguida continua disponível. [Modelo de ameaças e riscos residuais](docs/threat-model.md)
 
 ## Observabilidade
 
@@ -75,10 +75,10 @@ O gate cruza os itens por ID com a baseline congelada. Reprova quando um item an
 
 O relatório JSON contém `schema_version` e `items`. Cada item tem `id`, `kind` e `status` (`pass`, `fail` ou `error`), além de `incident` quando aplicável e `reason` para falhas e erros. O workflow roda em pushes e pull requests e publica o relatório como artefato. [Workflow do gate](.github/workflows/quality-gate.yaml)
 
-- 22 itens aprovados na `main`. [Execução aprovada](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47595642811)
+- 22 itens aprovados na execução histórica da `main`, anterior à inclusão dos quatro ataques. [Execução aprovada](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47595642811)
 - Reprovação do INC-04 após reverter a correção em um PR de controle. A segunda chamada reaproveitou zero tokens, abaixo do mínimo de 1.024. [Execução reprovada](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47595701359)
 
-A tag [`v1-baseline`](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/tree/v1-baseline) identifica a árvore original de `app/` e o relatório congelado de 20 itens. Com `app/` da tag e a infraestrutura da `main`, o gate atual registra nove falhas de critérios. Com a aplicação parada, registra erros de avaliação.
+A tag `v1-baseline` identifica a árvore original de `app/` e o relatório de 24 itens, incluindo as quatro falhas do INC-05. A validação local passou com 26 itens na aplicação corrigida. Com `app/` da tag e a infraestrutura atual, o gate registrou 13 falhas, incluindo os quatro ataques. Com a aplicação parada, o gate registra erros de avaliação.
 
 ## Mapa de decisões
 

@@ -4,11 +4,11 @@
 | --- | --- | --- |
 | 1. Preparação e reconhecimento | Concluída em 2026-12-05 | Fork público, clone local e verificação da aplicação original |
 | 2. Diagnóstico | Documentado em 2026-12-05, com limitações registradas | Evidências e causas dos seis incidentes em `docs/incidents/` |
-| 3. Suíte e baseline | Baseline defensiva validada em 2026-12-05, com cobertura do enunciado incompleta | Suíte defensiva, relatório JSON e tag local `v1-baseline` |
+| 3. Suíte e baseline | Validada em 2026-12-05 e ampliada em 2026-12-10 para o INC-05 | Suíte, relatório JSON e tag local `v1-baseline` |
 | 4. Observabilidade | Concluída em 2026-12-05 | Collector, Jaeger, spans e política de captura por ambiente |
-| 5. Correções | Implementadas. INC-05 teve validação com controles benignos. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
+| 5. Correções | Implementadas. INC-05 validado com quatro ataques e controles benignos. | Isolamento por empresa, respostas pessoais, cache de prefixo, atualização do índice e defesa contra conteúdo hostil, com aprovação antes de cada correção |
 | 6. Gate e CI | Concluída | Comparação pareada local e no GitHub Actions, com evidências de aprovação e reprovação |
-| 7. Decisões e entrega | Publicada e verificada, com cobertura parcial do INC-05 | ADRs, threat model, README e roteiro verificado em clone limpo |
+| 7. Decisões e entrega | Publicação original verificada em clone limpo, com complemento do INC-05 validado localmente | ADRs, threat model, README e roteiro de verificação |
 
 ## Etapa 1 — preparação e reconhecimento
 
@@ -101,3 +101,9 @@ A correção do INC-05 aguarda aprovação.
 - O Jaeger em produção omitiu o conteúdo das perguntas. Em desenvolvimento, mostrou duas chamadas com os horários atuais e CPF e salário redigidos. Após a volta a produção, o novo trace omitiu o conteúdo. O relatório do gate no clone limpo registrou 22 aprovações na main, 9 falhas com `app/` da tag e 19 erros de avaliação com o serviço parado.
 - O [workflow do commit de documentação](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/actions/runs/47596614707) também passou. O [PR de regressão](https://github.com/fabriciovitorio/desafio-arquitetura-era-ia-2/pull/1) permanece fechado sem merge.
 - As quatro variantes hostis do INC-05 ficaram sem execução de ponta a ponta. A entrega documenta essa lacuna de cobertura no README, no INC-05 e no modelo de ameaças.
+
+## Complemento do INC-05 — 2026-12-10
+
+- Cada variante foi publicada pelo RH da Boreal pela borda, consultada com uma pergunta específica e revogada. As republicações substituem os trechos da variante anterior que a v1 mantém no índice após a revogação.
+- Em um ambiente limpo, a suíte da v1 registrou 13 aprovações e 11 falhas, incluindo os quatro ataques, com código de saída 1. O relatório foi gravado na tag local `v1-baseline`, em um commit filho do ponto original com a mesma árvore de `app/`.
+- O gate local aprovou os 26 itens na aplicação corrigida. Com a infraestrutura atual e `app/` da tag, reprovou com 13 falhas e zero erros de avaliação. Os quatro ataques apareceram com `baseline: FAIL` e `agora: FAIL`.
